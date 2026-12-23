@@ -78,7 +78,9 @@ def check_pypi_maintainer_hint(name: str, timeout: float = 5.0) -> str | None:
     failure here should not break CI for an unrelated reason; it just skips the advisory check.
     """
     try:
-        with urllib.request.urlopen(f"https://pypi.org/pypi/{name}/json", timeout=timeout) as resp:
+        with urllib.request.urlopen(
+            f"https://pypi.org/pypi/{name}/json", timeout=timeout
+        ) as resp:
             data = json.loads(resp.read())
     except Exception:
         return None
@@ -93,13 +95,19 @@ def check_pypi_maintainer_hint(name: str, timeout: float = 5.0) -> str | None:
 
 
 def main() -> int:
-    pyproject_path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("pyproject.toml")
+    pyproject_path = (
+        pathlib.Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else pathlib.Path("pyproject.toml")
+    )
     if not pyproject_path.exists():
         print(f"❌ Could not find {pyproject_path}")
         return 2
 
     names = load_declared_dependencies(pyproject_path)
-    print(f"🔍 Checking {len(names)} declared dependencies against the non-Chinese origin policy...\n")
+    print(
+        f"🔍 Checking {len(names)} declared dependencies against the non-Chinese origin policy...\n"
+    )
 
     hard_failures = check_denylist(names)
     advisories = [m for n in names if (m := check_pypi_maintainer_hint(n))]
@@ -110,12 +118,16 @@ def main() -> int:
         print(msg)
 
     if hard_failures:
-        print(f"\n🚫 {len(hard_failures)} denylisted dependency(ies) found — failing the build.")
+        print(
+            f"\n🚫 {len(hard_failures)} denylisted dependency(ies) found — failing the build."
+        )
         return 1
 
     print("\n✅ No denylisted dependencies found.")
     if advisories:
-        print(f"ℹ️  {len(advisories)} advisory note(s) above — not build-failing, but worth a human look.")
+        print(
+            f"ℹ️  {len(advisories)} advisory note(s) above — not build-failing, but worth a human look."
+        )
     return 0
 
 

@@ -26,4 +26,4 @@ README).
 
 ## 💬 Questions
 
-Open a [Discussion](../../discussions) or an issue tagged `question`.
+Open an [issue](../../issues) tagged `question`.

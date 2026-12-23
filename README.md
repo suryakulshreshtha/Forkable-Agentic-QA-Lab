@@ -19,6 +19,8 @@
 
 </div>
 
+> 🚧 **Work in progress.** Phase 1 (the repo, CI and the dependency origin gate) is in progress; the test suites and sample apps described below are planned, and their folders hold only a short `README.md` for now. The [Roadmap](#️-roadmap) shows what lands next.
+
 ---
 
 ## 📑 Table of contents

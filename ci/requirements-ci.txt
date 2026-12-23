@@ -1,0 +1,5 @@
+# Exact versions of the tools the CI workflow runs, so every run checks the same way.
+# Dependabot keeps these pins current (see .github/dependabot.yml).
+cyclonedx-bom==9.0.2
+pip-audit==2.10.1
+ruff==0.17.8
